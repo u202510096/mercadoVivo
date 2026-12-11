@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mercado Vivo — Compra Local Inteligente</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- BARRA SUPERIOR GLOBAL FIJA (3 SEGMENTOS) -->
+  <header class="global-topbar" role="navigation" aria-label="Selector de perfil de usuario">
+    <div class="global-topbar-inner">
+      <div class="brand-mini">
+        <span class="brand-dot"></span>
+        <span>Mercado Vivo</span>
+      </div>
+      <div class="segment-switcher">
+        <button class="seg-btn active" data-target="view-trabajadores" aria-pressed="true">
+          Trabajadores
+        </button>
+        <button class="seg-btn" data-target="view-ferias" aria-pressed="false">
+          Participantes de ferias
+        </button>
+        <button class="seg-btn" data-target="view-mayores" aria-pressed="false">
+          Adultos mayores
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-container">
+    <!-- =========================================================
+         PANTALLA 1: TRABAJADORES
+    ========================================================== -->
+    <section id="view-trabajadores" class="segment-view active" aria-labelledby="title-trabajadores">
+      <!-- Header Trabajadores -->
+      <div class="segment-header header-green">
+        <div class="header-top-row">
+          <span class="badge-pill badge-orange">Compra Exprés</span>
+          <span class="header-clock">Ruta activa • Lima</span>
+        </div>
+        <h1 id="title-trabajadores">Mercado Vivo | Compra Exprés</h1>
+        <p class="greeting-text">Hola, <strong>Nayeli</strong> — Saliendo del trabajo.</p>
+      </div>
+
+      <!-- Widget de IA: Compra exprés por ruta -->
+      <div class="ai-card ai-route-widget">
+        <div class="ai-header">
+          <div class="ai-title-wrap">
+            <span class="ai-spark">✨ IA</span>
+            <h2>Compra exprés por ruta <span>(15 min de trayecto)</span></h2>
+          </div>
+          <button type="button" class="btn-outline-sm" id="btn-recalcular-ruta">Optimizar parada</button>
+        </div>
+        <p class="ai-body" id="ai-route-msg">
+          Detectamos <strong>3 puestos en tu camino a casa</strong> sin desvíos mayores a 4 minutos. Tu pedido puede estar listo para recoger al pasar.
+        </p>
+      </div>
+
+      <!-- Barra de filtros rápidos -->
+      <nav class="filter-bar" aria-label="Filtros rápidos de puestos">
+        <button type="button" class="filter-chip active" data-filter="abierto">Abierto ahora</button>
+        <button class="filter-chip" data-filter="yape">Acepta Yape-Plin</button>
+        <button type="button" class="filter-chip" data-filter="menos10">&lt;10 min</button>
+        <button type="button" class="filter-chip filter-reset" data-filter="todos">Ver todos</button>
+      </nav>
+
+      <!-- Lista de Puestos (Trabajadores) -->
+      <div class="section-heading-row">
+        <h3>Puestos disponibles en tu ruta</h3>
+        <span class="count-pill" id="trabajadores-count">4 puestos</span>
+      </div>
+
+      <div class="stalls-grid" id="stalls-trabajadores">
+        <!-- Puesto destacado solicitado -->
+        <article class="stall-card featured-stall" data-abierto="true" data-yape="true" data-menos10="true" data-stall-id="p12">
+          <div class="stall-header">
+            <div>
+              <h4 class="stall-name">Puesto 12 - Doña Meche</h4>
+              <p class="stall-hours">Abierto hasta las 9:00 pm</p>
+            </div>
+            <span class="route-badge">a 4 min (en tu ruta)</span>
+          </div>
+
+          <div class="stall-tags">
+            <span class="tag-green">Abierto ahora</span>
+            <span class="tag-green">Acepta Yape-Plin</span>
+          </div>
+
+          <!-- Productos: izquierda Tomates, derecha Cebollas -->
+          <div class="products-split">
+            <div class="product-item product-left">
+              <span class="product-name">Tomates</span>
+              <span class="product-price">S/ 3.50 <small>/ kg</small></span>
+            </div>
+            <div class="product-divider"></div>
+            <div class="product-item product-right">
+              <span class="product-name">Cebollas</span>
+              <span class="product-price">S/ 2.80 <small>/ kg</small></span>
+            </div>
+          </div>
+
+          <!-- Botón Añadir y Confirmación -->
+          <div class="stall-actions">
+            <button type="button" class="btn-primary-orange btn-add-express" data-stall="Puesto 12 - Doña Meche" data-items="Tomates + Cebollas" data-price="6.30">
+              + Añadir a la lista exprés
+            </button>
+            <p class="confirm-feedback visible" id="confirm-p12">*Añadido x1 ¡Confirmado!</p>
+          </div>
+        </article>
+
+        <!-- Puestos adicionales -->
+        <article class="stall-card" data-abierto="true" data-yape="true" data-menos10="true" data-stall-id="p05">
+          <div class="stall-header">
+            <div>
+              <h4 class="stall-name">Puesto 05 - Juguería y Frutas Don Lucho</h4>
+              <p class="stall-hours">Abierto hasta las 8:30 pm</p>
+            </div>
+            <span class="route-badge">a 6 min (en tu ruta)</span>
+          </div>
+          <div class="stall-tags">
+            <span class="tag-green">Abierto ahora</span>
+            <span class="tag-green">Acepta Yape-Plin</span>
+          </div>
+          <div class="products-split">
+            <div class="product-item product-left">
+              <span class="product-name">Plátano de seda</span>
+              <span class="product-price">S/ 2.50 <small>/ kg</small></span>
+            </div>
+            <div class="product-divider"></div>
+            <div class="product-item product-right">
+              <span class="product-name">Mandarina</span>
+              <span class="product-price">S/ 3.20 <small>/ kg</small></span>
+            </div>
+          </div>
+          <div class="stall-actions">
+            <button type="button" class="btn-primary-orange btn-add-express" data-stall="Puesto 05 - Don Lucho" data-items="Plátano + Mandarina" data-price="5.70">
+              + Añadir a la lista exprés
+            </button>
+            <p class="confirm-feedback" id="confirm-p05"></p>
+          </div>
+        </article>
+
+        <article class="stall-card" data-abierto="true" data-yape="true" data-menos10="true" data-stall-id="p19">
+          <div class="stall-header">
+            <div>
+              <h4 class="stall-name">Puesto 19 - Abarrotes La Esquina</h4>
+              <p class="stall-hours">Abierto hasta las 9:30 pm</p>
+            </div>
+            <span class="route-badge">a 9 min (en tu ruta)</span>
+          </div>
+          <div class="stall-tags">
+            <span class="tag-green">Abierto ahora</span>
+            <span class="tag-green">Acepta Yape-Plin</span>
+          </div>
+          <div class="products-split">
+            <div class="product-item product-left">
+              <span class="product-name">Huevos pardos</span>
+              <span class="product-price">S/ 7.50 <small>/ kg</small></span>
+            </div>
+            <div class="product-divider"></div>
+            <div class="product-item product-right">
+              <span class="product-name">Arroz extra</span>
+              <span class="product-price">S/ 4.20 <small>/ kg</small></span>
+            </div>
+          </div>
+          <div class="stall-actions">
+            <button type="button" class="btn-primary-orange btn-add-express" data-stall="Puesto 19 - La Esquina" data-items="Huevos + Arroz" data-price="11.70">
+              + Añadir a la lista exprés
+            </button>
+            <p class="confirm-feedback" id="confirm-p19"></p>
+          </div>
+        </article>
+
+        <article class="stall-card" data-abierto="true" data-yape="false" data-menos10="false" data-stall-id="p24">
+          <div class="stall-header">
+            <div>
+              <h4 class="stall-name">Puesto 24 - Avícola El Buen Corte</h4>
+              <p class="stall-hours">Abierto hasta las 8:00 pm</p>
+            </div>
+            <span class="route-badge neutral">a 12 min</span>
+          </div>
+          <div class="stall-tags">
+            <span class="tag-green">Abierto ahora</span>
+            <span class="tag-neutral">Solo efectivo</span>
+          </div>
+          <div class="products-split">
+            <div class="product-item product-left">
+              <span class="product-name">Pechuga de pollo</span>
+              <span class="product-price">S/ 14.50 <small>/ kg</small></span>
+            </div>
+            <div class="product-divider"></div>
+            <div class="product-item product-right">
+              <span class="product-name">Filete limpio</span>
+              <span class="product-price">S/ 16.00 <small>/ kg</small></span>
+            </div>
+          </div>
+          <div class="stall-actions">
+            <button type="button" class="btn-primary-orange btn-add-express" data-stall="Puesto 24 - El Buen Corte" data-items="Pechuga de pollo" data-price="14.50">
+              + Añadir a la lista exprés
+            </button>
+            <p class="confirm-feedback" id="confirm-p24"></p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Barra de navegación inferior: Trabajadores -->
+      <nav class="bottom-nav" aria-label="Navegación Trabajadores">
+        <button type="button" class="bnav-item active" data-action="trab-inicio">
+          <span class="bnav-icon">🏠</span>
+          <span>Inicio</span>
+        </button>
+        <button type="button" class="bnav-item" data-action="trab-puestos">
+          <span class="bnav-icon">🏪</span>
+          <span>Puestos</span>
+        </button>
+        <button type="button" class="bnav-item" data-action="trab-lista">
+          <span class="bnav-icon">🛒</span>
+          <span>Mi lista <strong class="mini-badge" id="express-badge">1</strong></span>
+        </button>
+        <button type="button" class="bnav-item" data-action="trab-perfil">
+          <span class="bnav-icon">👤</span>
+          <span>Perfil</span>
+        </button>
+      </nav>
+    </section>
+
+    <!-- =========================================================
+         PANTALLA 2: PARTICIPANTES DE FERIAS
+    ========================================================== -->
+    <section id="view-ferias" class="segment-view" aria-labelledby="title-ferias">
+      <!-- Header Feria -->
+      <div class="segment-header header-green">
+        <div class="header-top-row">
+          <span class="badge-pill badge-orange">Feria Local Activa</span>
+          <span class="header-clock">Domingo • Entrada libre</span>
+        </div>
+        <h1 id="title-ferias">Feria dominical San Miguel</h1>
+        <p class="greeting-text">📍 Feria Parque de las Leyendas <strong>(8:00 am - 4:00 pm)</strong></p>
+      </div>
+
+      <!-- IA Asistente de recetas y productos de temporada -->
+      <div class="ai-card" id="feria-ai-box">
+        <div class="ai-header">
+          <div class="ai-title-wrap">
+            <span class="ai-spark">✨ IA</span>
+            <h2>Asistente de recetas y productos de temporada</h2>
+          </div>
+          <div class="ai-mini-actions">
+            <button type="button" class="btn-outline-sm" id="btn-editar-gustos">Editar gustos</button>
+            <button type="button" class="btn-ghost-sm" id="btn-descartar-ia">Descartar</button>
+          </div>
+        </div>
+
+        <p class="ai-question">¿Qué cocinamos hoy?</p>
+        <div class="recipe-options">
+          <button type="button" class="recipe-chip active" data-recipe="guiso">Guiso de estación</button>
+          <button type="button" class="recipe-chip" data-recipe="sopa">Sopa criolla</button>
+          <button type="button" class="recipe-chip" data-recipe="ensalada">Ensalada</button>
+        </div>
+
+        <!-- Panel editable de gustos (oculto por defecto) -->
+        <div class="preferences-drawer hidden" id="gustos-panel">
+          <p class="pref-label">Personaliza tus sugerencias:</p>
+          <div class="pref-checks">
+            <label><input type="checkbox" value="económico" checked /> Presupuesto económico</label>
+            <label><input type="checkbox" value="rápido" /> Preparación en 30 min</label>
+            <label><input type="checkbox" value="vegetariano" /> Opción sin carne</label>
+          </div>
+        </div>
+
+        <!-- Resultado dinámico de la IA -->
+        <div class="ai-recipe-result" id="recipe-result">
+          <strong>Sugerencia: Guiso de estación con zapallo macre y choclo serrano</strong>
+          <p>Encuentra zapallo fresco en el <em>Puesto 03</em> y choclo tierno en el <em>Puesto 07</em> con 15% de ahorro hoy.</p>
+        </div>
+      </div>
+
+      <!-- Normas y facilidades antes de ir -->
+      <div class="info-strip-card">
+        <h3>Normas y facilidades antes de ir</h3>
+        <div class="facilities-grid">
+          <div class="facility-item">
+            <span class="fac-icon">🐕</span>
+            <div>
+              <strong>Mascotas permitidas</strong>
+              <small>Con correa en pasillos</small>
+            </div>
+          </div>
+          <div class="facility-item">
+            <span class="fac-icon">♻️</span>
+            <div>
+              <strong>Traer envase retornable</strong>
+              <small>Obtén yapa ecológica</small>
+            </div>
+          </div>
+          <div class="facility-item">
+            <span class="fac-icon">🅿️</span>
+            <div>
+              <strong>Estacionamiento gratis</strong>
+              <small>Puerta lateral Av. La Marina</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ofertas de temporada del día -->
+      <div class="seasonal-banner">
+        <div>
+          <span class="badge-pill badge-orange">Ofertas de temporada del día</span>
+          <h3>Cosecha fresca directa del productor</h3>
+        </div>
+        <button type="button" class="btn-whatsapp" id="btn-share-whatsapp">
+          📲 Compartir en WhatsApp
+        </button>
+      </div>
+
+      <!-- Lista de puestos de la feria -->
+      <div class="stalls-grid">
+        <article class="stall-card">
+          <div class="stall-header">
+            <div>
+              <h4 class="stall-name">Puesto 03 - Huerto Valle Verde</h4>
+              <p class="stall-hours">Productor directo • Huaral</p>
+            </div>
+            <span class="route-badge">Pasillo A</span>
+          </div>
+          <div class="products-split">
+            <div class="product-item product-left">
+              <span class="product-name">Zapallo macre</span>
+              <span class="product-price">S/ 2.20 <small>/ kg</small></span>
+            </div>
+            <div class="product-divider"></div>
+            <div class="product-item product-right">
+              <span class="product-name">Papa amarilla</span>
+              <span class="product-price">S/ 3.40 <small>/ kg</small></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="stall-card">
+          <div class="stall-header">
+            <div>
+              <h4 class="stall-name">Puesto 07 - Granos y Choclos del Sur</h4>
+              <p class="stall-hours">Cosecha de la mañana</p>
+            </div>
+            <span class="route-badge">Pasillo B</span>
+          </div>
+          <div class="products-split">
+            <div class="product-item product-left">
+              <span class="product-name">Choclo serrano (3 unid.)</span>
+              <span class="product-price">S/ 5.00</span>
+            </div>
+            <div class="product-divider"></div>
+            <div class="product-item product-right">
+              <span class="product-name">Queso fresco andino</span>
+              <span class="product-price">S/ 14.00 <small>/ kg</small></span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Barra de navegación inferior: Ferias -->
+      <nav class="bottom-nav" aria-label="Navegación Ferias">
+        <button type="button" class="bnav-item active" data-action="feria-inicio">
+          <span class="bnav-icon">🎪</span>
+          <span>Ferias</span>
+        </button>
+        <button type="button" class="bnav-item" data-action="feria-recetas">
+          <span class="bnav-icon">🍲</span>
+          <span>Recetas IA</span>
+        </button>
+        <button type="button" class="bnav-item" data-action="feria-compartido">
+          <span class="bnav-icon">📤</span>
+          <span>Compartido</span>
+        </button>
+        <button type="button" class="bnav-item" data-action="feria-mapa">
+          <span class="bnav-icon">🗺️</span>
+          <span>Mapa</span>
+        </button>
+      </nav>
+    </section>
+
+    <!-- =========================================================
+         PANTALLA 3: ADULTOS MAYORES SIN EXPERIENCIA DIGITAL
+    ========================================================== -->
+    <section id="view-mayores" class="segment-view senior-mode" aria-labelledby="title-mayores">
+      <!-- Barra superior de accesibilidad + Pasos -->
+      <div class="senior-top-controls">
+        <div class="step-indicator" id="senior-step-text">
+          Paso 1 de 2: Elige tus productos
+        </div>
+        <button type="button" class="btn-font-size" id="btn-toggle-font">
+          A+ Agrandar letra
+        </button>
+      </div>
+
+      <div class="segment-header header-green">
+        <h1 id="title-mayores">Mercado Vivo — Pedido Fácil</h1>
+        <p class="greeting-text">Toca el botón naranja en los productos que desees reservar.</p>
+      </div>
+
+      <!-- Apartado de IA de Ayuda (con opción de cerrar) -->
+      <div class="ai-card senior-ai-card" id="senior-ai-helper">
+        <div class="ai-header">
+          <div class="ai-title-wrap">
+            <span class="ai-spark">🤝 Ayuda IA</span>
+            <h2>¿Necesitas ayuda para hacer tu pedido?</h2>
+          </div>
+          <button type="button" class="btn-close-ai" id="btn-close-senior-ai" aria-label="Cerrar ayuda">
+            Cerrar ✕
+          </button>
+        </div>
+        <p class="ai-body">
+          Es muy sencillo: primero presiona <strong>"Reservar este producto"</strong> en lo que necesites, y al final presiona <strong>"Confirmar pedido"</strong>. No necesitas contraseña ni correo.
+        </p>
+        <button type="button" class="btn-outline-sm" id="btn-senior-guide">
+          Ver ejemplo rápido
+        </button>
+      </div>
+
+      <!-- Lista de Puestos (Formato claro para Adultos Mayores) -->
+      <div class="stalls-grid" id="stalls-mayores">
+        <article class="stall-card senior-card">
+          <div class="stall-header">
+            <div>
+              <h4 class="stall-name">Puesto 12 - Doña Meche</h4>
+              <p class="stall-hours">Verduras frescas seleccionadas</p>
+            </div>
+            <span class="route-badge">Entrega en puerta</span>
+          </div>
+
+          <div class="products-split">
+            <div class="product-item product-left">
+              <span class="product-name">Tomates</span>
+              <span class="product-price">S/ 3.50 <small>/ kg</small></span>
+            </div>
+            <div class="product-divider"></div>
+            <div class="product-item product-right">
+              <span class="product-name">Cebollas</span>
+              <span class="product-price">S/ 2.80 <small>/ kg</small></span>
+            </div>
+          </div>
+
+          <div class="stall-actions">
+            <button type="button" class="btn-reserve-senior" data-item="Tomates y Cebollas (Puesto 12)">
+              Reservar este producto
+            </button>
+          </div>
+        </article>
+
+        <article class="stall-card senior-card">
+          <div class="stall-header">
+            <div>
+              <h4 class="stall-name">Puesto 04 - Verduras Don José</h4>
+              <p class="stall-hours">Abierto hasta las 7:00 pm</p>
+            </div>
+            <span class="route-badge">Entrega en puerta</span>
+          </div>
+
+          <div class="products-split">
+            <div class="product-item product-left">
+              <span class="product-name">Papa blanca</span>
+              <span class="product-price">S/ 2.40 <small>/ kg</small></span>
+            </div>
+            <div class="product-divider"></div>
+            <div class="product-item product-right">
+              <span class="product-name">Zanahoria</span>
+              <span class="product-price">S/ 2.20 <small>/ kg</small></span>
+            </div>
+          </div>
+
+          <div class="stall-actions">
+            <button type="button" class="btn-reserve-senior" data-item="Papa blanca y Zanahoria (Puesto 04)">
+              Reservar este producto
+            </button>
+          </div>
+        </article>
+
+        <article class="stall-card senior-card">
+          <div class="stall-header">
+            <div>
+              <h4 class="stall-name">Puesto 08 - Frutas Señora Rosa</h4>
+              <p class="stall-hours">Fruta dulce del día</p>
+            </div>
+            <span class="route-badge">Entrega en puerta</span>
+          </div>
+
+          <div class="products-split">
+            <div class="product-item product-left">
+              <span class="product-name">Papaya</span>
+              <span class="product-price">S/ 4.00 <small>/ unid.</small></span>
+            </div>
+            <div class="product-divider"></div>
+            <div class="product-item product-right">
+              <span class="product-name">Naranja jugo</span>
+              <span class="product-price">S/ 3.00 <small>/ kg</small></span>
+            </div>
+          </div>
+
+          <div class="stall-actions">
+            <button type="button" class="btn-reserve-senior" data-item="Papaya y Naranja (Puesto 08)">
+              Reservar este producto
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Botón final de Confirmar Pedido -->
+      <div class="senior-checkout-box">
+        <div class="reserved-summary" id="senior-reserved-count">
+          Productos reservados: <strong>0</strong>
+        </div>
+        <button type="button" class="btn-confirm-senior" id="btn-open-senior-confirm">
+          Confirmar pedido
+          <span class="btn-subtext">(solo nombre y celular)</span>
+        </button>
+      </div>
+
+      <!-- Barra de navegación inferior: Adultos Mayores -->
+      <nav class="bottom-nav bottom-nav-senior" aria-label="Navegación Adultos Mayores">
+        <button type="button" class="bnav-item active" data-action="mayor-inicio">
+          <span class="bnav-icon">🏠</span>
+          <span>Inicio</span>
+        </button>
+        <button type="button" class="bnav-item" data-action="mayor-pedidos">
+          <span class="bnav-icon">📋</span>
+          <span>Mis pedidos</span>
+        </button>
+        <button type="button" class="bnav-item" data-action="mayor-ayuda">
+          <span class="bnav-icon">💬</span>
+          <span>Ayuda</span>
+        </button>
+      </nav>
+    </section>
+  </main>
+
+  <!-- MODAL INTERACTIVO COMPARTIDO (Lista Exprés / Confirmación Adulto Mayor / Mapa Feria) -->
+  <div class="modal-backdrop hidden" id="app-modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Detalle</h3>
+        <button type="button" class="btn-close-modal" id="btn-close-modal">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
